@@ -1,0 +1,16 @@
+name: Signing security
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  signing-material:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject signing material and literal passwords
+        run: scripts/check-signing-material.sh

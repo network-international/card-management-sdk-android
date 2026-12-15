@@ -35,3 +35,4 @@ if (!forceMavenCore && coreAndroid != null) {
 
 include ':ni_sdk'
 include ':sample'
+include ':benchmark'

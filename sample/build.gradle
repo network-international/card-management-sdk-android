@@ -3,6 +3,15 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def prohibitSampleRelease = tasks.register('prohibitSampleRelease') {
+    doLast {
+        throw new GradleException(
+            'Release artifacts for the sample app are intentionally disabled. ' +
+                'Use assembleDebug or assembleBenchmark; the sample must not be distributed.'
+        )
+    }
+}
+
 android {
     namespace 'com.example.nicardmanagementapp'
     compileSdk 36
@@ -20,20 +29,16 @@ android {
         setProperty("archivesBaseName", apkName)
     }
 
-    signingConfigs {
-        release {
-            storeFile file('release.keystore.jks')
-            storePassword 'REMOVED_SIGNING_SECRET'
-            keyAlias 'key0'
-            keyPassword 'REMOVED_SIGNING_SECRET'
-        }
-    }
-
     buildTypes {
+        benchmark {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+            debuggable false
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
         }
     }
 
@@ -50,6 +55,18 @@ android {
     kotlinOptions {
         jvmTarget = '17'
     }
+}
+
+tasks.matching {
+    it.name in [
+        'assembleRelease',
+        'bundleRelease',
+        'installRelease',
+        'packageRelease',
+        'validateSigningRelease',
+    ]
+}.configureEach {
+    dependsOn prohibitSampleRelease
 }
 
 dependencies {

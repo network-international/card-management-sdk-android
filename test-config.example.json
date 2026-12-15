@@ -1,0 +1,9 @@
+{
+  "rootUrl": "https://api.example.invalid",
+  "bankCode": "BANK",
+  "cardIdentifierId": "replace-with-test-card-id",
+  "cardIdentifierType": "EXID",
+  "token": "replace-with-test-token",
+  "coldIterations": 3,
+  "warmIterations": 5
+}
