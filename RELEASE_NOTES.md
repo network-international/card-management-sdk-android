@@ -12,6 +12,7 @@ ae.network:ni-card-management-sdk-ui:2.6.0
 - Sign the release AAR, POM, module metadata, sources, and javadoc.
 - Remove JitPack repositories and publication configuration from the repository.
 - Keep historical JitPack artifacts unchanged for existing consumers.
+- Replace the withdrawn `2.5.0`–`2.5.2` releases, which produced no consumable JitPack artifacts; all intended functional, performance, and security changes from those releases are included in `2.6.0`.
 
 ## Improvements
 
