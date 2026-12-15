@@ -2,17 +2,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        exclusiveContent {
-            forRepository {
-                maven { url 'https://repo.maven.apache.org/maven2' }
-            }
-            filter {
-                includeModule('ae.network', 'ni-card-management-sdk-core')
-            }
-        }
         mavenCentral()
-
-        maven { url 'https://jitpack.io' }
     }
 }
 

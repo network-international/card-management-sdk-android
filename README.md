@@ -23,13 +23,34 @@ buildFeatures {
 
 ## Integration
 
-The UI module (`:ni_sdk`) depends on public **Core** (`ae.network:ni-card-management-sdk-core:0.2.0`). Ship builds resolve from Maven Central. Local Core checkout is auto-`includeBuild` when present (override with `-Pcore.dir=`; force Maven with `-Pcore.maven=true`).
+The UI module (`:ni_sdk`) is published as `ae.network:ni-card-management-sdk-ui`. It depends on public **Core** (`ae.network:ni-card-management-sdk-core`). Ship builds resolve both artifacts from Maven Central. A local Core checkout is auto-`includeBuild` only during development (override with `-Pcore.dir=`; force Maven with `-Pcore.maven=true`).
 
 Programmatic (non-UI) card operations: see the [Core README](https://github.com/network-international/card-management-sdk-core) (`NICardManagement` façade).
 
 ### Basics
-After you have installed the SDK, by following one of the above set of steps, you can import the SDK into your Android app and used it.
-https://jitpack.io/#network-international/card-management-sdk-android
+Add the UI SDK from Maven Central:
+
+```gradle
+implementation "ae.network:ni-card-management-sdk-ui:<VERSION>"
+```
+
+New UI SDK versions are published only under the `ae.network:ni-card-management-sdk-ui` coordinate. The former `com.github.network-international:card-management-sdk-android` JitPack coordinate is legacy and remains available only for already published historical versions.
+
+### Publish a Maven Central release
+
+Credentials and signing secrets are read only from user/CI configuration. A dry run signs and publishes the complete artifact set to Maven Local:
+
+```bash
+bash scripts/publish-maven-central.sh
+```
+
+After the reviewed release branch is merged and tagged, upload a `USER_MANAGED` deployment:
+
+```bash
+bash scripts/publish-maven-central.sh --yes
+```
+
+The helper never auto-publishes the immutable Maven coordinate. Confirm or drop the validated deployment in Central Portal before creating the GitHub Release.
 
 ### Sample usage:
 Check Sample application for details
