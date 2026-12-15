@@ -1,3 +1,10 @@
+# Android Card Management SDK 2.5.1
+
+## Fixed
+
+- Add the canonical Maven Central repository before Gradle's mirror-backed `mavenCentral()` entry so JitPack can resolve the published Core `0.2.0` dependency during the first build.
+- Supersede `2.5.0`, whose JitPack build could not resolve Core `0.2.0` from its Central mirror.
+
 # Android Card Management SDK 2.5.0
 
 ## Improvements
