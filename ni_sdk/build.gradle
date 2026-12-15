@@ -74,7 +74,7 @@ publishing {
         release(MavenPublication) {
             groupId = 'com.github.network-international'
             artifactId = 'card-management-sdk-android'
-            version = '2.5.1'
+            version = '2.5.2'
             afterEvaluate {
                 from components.release
             }
