@@ -3,6 +3,7 @@ package ae.network.nicardmanagementsdk.sample.adapters
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.text.method.PasswordTransformationMethod
 import androidx.recyclerview.widget.RecyclerView
 import ae.network.nicardmanagementsdk.sample.models.EntriesItemModel
 import com.example.nicardmanagementapp.databinding.EntriesItemBinding
@@ -27,6 +28,12 @@ class EntriesListAdapter : RecyclerView.Adapter<EntriesListAdapter.EntriesListVi
         holder.binding.entryLabelTextView.text = currentItem.label
         holder.binding.entryValueEditText.hint = currentItem.placeHolder
         holder.binding.entryValueEditText.setText(currentItem.value)
+        holder.binding.entryValueEditText.transformationMethod =
+            if (currentItem.id == ae.network.nicardmanagementsdk.sample.models.SampleAppFormEntryEnum.TOKEN) {
+                PasswordTransformationMethod.getInstance()
+            } else {
+                null
+            }
     }
 
     override fun getItemCount(): Int {
