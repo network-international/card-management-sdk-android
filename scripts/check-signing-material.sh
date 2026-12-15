@@ -25,4 +25,22 @@ if [[ -n "$hardcoded_password_files" ]]; then
     exit 1
 fi
 
-echo "Android signing material check passed."
+jitpack_files="$(
+    while IFS= read -r path; do
+        if [[ -e "$path" ]]; then
+            printf '%s\n' "$path"
+        fi
+    done < <(git ls-files | grep -Ei '(^|/)jitpack\.yml$' || true)
+)"
+jitpack_config_files="$(
+    git grep -lE \
+        'https://jitpack\.io|com\.github\.network-international:card-management-sdk-android' \
+        -- '*.gradle' '*.gradle.kts' || true
+)"
+if [[ -n "$jitpack_files" || -n "$jitpack_config_files" ]]; then
+    echo "JitPack publication configuration is not allowed:" >&2
+    printf '%s\n' "$jitpack_files" "$jitpack_config_files" | sed '/^$/d' >&2
+    exit 1
+fi
+
+echo "Android signing and publication checks passed."
