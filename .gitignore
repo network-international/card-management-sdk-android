@@ -35,3 +35,12 @@ output.json
 #NDK
 obj/
 .externalNativeBuild
+
+# Local signing material must never be committed.
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+test-config.local.json
+performance-results/

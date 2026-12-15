@@ -55,7 +55,7 @@ android {
 
 dependencies {
     // Public Core (Maven Central). Local Core via settings.gradle includeBuild when checkout present.
-    api "ae.network:ni-card-management-sdk-core:0.1.1"
+    api "ae.network:ni-card-management-sdk-core:0.2.0"
 
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0"
     implementation "androidx.core:core-ktx:1.17.0"

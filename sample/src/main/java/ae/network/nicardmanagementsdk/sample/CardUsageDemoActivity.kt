@@ -19,7 +19,10 @@ import ae.network.nicardmanagementsdk.presentation.ui.card_details.fragment.Card
 import ae.network.nicardmanagementsdk.presentation.ui.card_details.fragment.CardMaskableElement
 import ae.network.nicardmanagementsdk.presentation.views.CustomBackNavigationView
 import android.os.Bundle
+import android.os.Build
+import android.os.Trace
 import android.util.Log
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import ae.network.nicardmanagementsdk.sample.MainActivity.Companion.TAG
 import com.example.nicardmanagementapp.R
@@ -180,11 +183,43 @@ class CardUsageDemoActivity : AppCompatActivity(), CardDetailsFragmentListener {
 
     override fun onCardDetailsFragmentCompletion(response: SuccessErrorResponse) {
         response.isSuccess?.let {
+            window.decorView.post {
+                val requiredValues = listOf(
+                    ae.network.nicardmanagementsdk.R.id.cardNumberTextView,
+                    ae.network.nicardmanagementsdk.R.id.expiryDateTextView,
+                    ae.network.nicardmanagementsdk.R.id.cvvCodeTextView,
+                    ae.network.nicardmanagementsdk.R.id.cardHolderNameTextView,
+                ).mapNotNull { findViewById<TextView>(it)?.text?.toString() }
+                if (requiredValues.size == REQUIRED_CARD_FIELD_COUNT &&
+                    requiredValues.all(String::isNotBlank)
+                ) {
+                    endPerformanceRequestTrace()
+                    publishPerformanceResult("ready")
+                } else {
+                    endPerformanceRequestTrace()
+                    publishPerformanceResult("error-INCOMPLETE_RENDER")
+                }
+            }
             Log.d(TAG, "CardUsageDemoActivity ${it.message}")
         }
 
         response.isError?.let {
+            endPerformanceRequestTrace()
+            publishPerformanceResult("error-${it.error.name}")
             Log.d(TAG, "CardUsageDemoActivity ${it.error} ${it.errorMessage}")
         }
+
+    }
+
+    private fun endPerformanceRequestTrace() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            Trace.endAsyncSection(PERFORMANCE_REQUEST_TRACE, PERFORMANCE_TRACE_TOKEN)
+        }
+    }
+
+    private companion object {
+        const val PERFORMANCE_REQUEST_TRACE = "card-details.request.lifecycle"
+        const val PERFORMANCE_TRACE_TOKEN = 1
+        const val REQUIRED_CARD_FIELD_COUNT = 4
     }
 }

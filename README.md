@@ -23,7 +23,7 @@ buildFeatures {
 
 ## Integration
 
-The UI module (`:ni_sdk`) depends on public **Core** (`ae.network:ni-card-management-sdk-core:0.1.1`). Ship builds resolve from Maven Central. Local Core checkout is auto-`includeBuild` when present (override with `-Pcore.dir=`; force Maven with `-Pcore.maven=true`).
+The UI module (`:ni_sdk`) depends on public **Core** (`ae.network:ni-card-management-sdk-core:0.2.0`). Ship builds resolve from Maven Central. Local Core checkout is auto-`includeBuild` when present (override with `-Pcore.dir=`; force Maven with `-Pcore.maven=true`).
 
 Programmatic (non-UI) card operations: see the [Core README](https://github.com/network-international/card-management-sdk-core) (`NICardManagement` façade).
 
@@ -43,6 +43,18 @@ bash scripts/run-sample-app.sh
 ```
 
 The script resolves the Android SDK from `ANDROID_HOME`, `ANDROID_SDK_ROOT`, or `local.properties`, clears `/data/local/tmp` on the connected device, installs `:sample:installDebug`, and launches `ae.network.nicardmanagementsdk.sample.MainActivity`.
+
+### Sample distribution
+
+This application is an integration example for the SDK and must not be published or distributed. Release packaging is intentionally blocked by Gradle; use `:sample:assembleDebug` or `:sample:assembleBenchmark` for local development and performance testing. The repository contains no release signing material.
+
+Run `scripts/check-signing-material.sh` before committing, or enable the repository hook:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The signing security workflow runs the same check for pushes and pull requests. The historical key cleanup removes exposed material from Git history; maintainers must still investigate any trusted system in which that certificate was ever independently registered.
 
 Kotlin:
 ```kotlin

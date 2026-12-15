@@ -31,6 +31,7 @@
 
     <Button
         android:id="@+id/cardDetailsButton"
+        android:contentDescription="performance.card-details.trigger"
         style="@style/Widget.App.SDKTaskButtons"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
