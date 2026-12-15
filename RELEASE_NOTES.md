@@ -1,3 +1,10 @@
+# Android Card Management SDK 2.5.2
+
+## Fixed
+
+- Resolve Core `0.2.0` exclusively through `repo.maven.apache.org` when JitPack builds the Android UI SDK.
+- Supersede `2.5.0` and `2.5.1`, whose JitPack builds could not resolve Core `0.2.0` from Gradle's lagging Central mirror.
+
 # Android Card Management SDK 2.5.1
 
 ## Fixed
