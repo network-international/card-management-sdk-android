@@ -23,13 +23,44 @@ buildFeatures {
 
 ## Integration
 
-The UI module (`:ni_sdk`) depends on public **Core** (`ae.network:ni-card-management-sdk-core:0.1.1`). Ship builds resolve from Maven Central. Local Core checkout is auto-`includeBuild` when present (override with `-Pcore.dir=`; force Maven with `-Pcore.maven=true`).
+The UI module (`:ni_sdk`) is published as `ae.network:ni-card-management-sdk-ui`. This legacy 2.4.x patch preserves the 2.4.0 UI runtime and API behavior and pins public **Core** `ae.network:ni-card-management-sdk-core:0.1.2`. Ship builds resolve both artifacts from Maven Central. A local Core checkout is auto-`includeBuild` only during development (override with `-Pcore.dir=`; force Maven with `-Pcore.maven=true`).
 
 Programmatic (non-UI) card operations: see the [Core README](https://github.com/network-international/card-management-sdk-core) (`NICardManagement` façade).
 
 ### Basics
-After you have installed the SDK, by following one of the above set of steps, you can import the SDK into your Android app and used it.
-https://jitpack.io/#network-international/card-management-sdk-android
+Add the UI SDK from Maven Central:
+
+```gradle
+implementation "ae.network:ni-card-management-sdk-ui:2.4.1"
+```
+
+New UI SDK releases use only the `ae.network:ni-card-management-sdk-ui` coordinate. Historical 2.4.0 consumers may retain the former `com.github.network-international:card-management-sdk-android` dependency; that artifact is immutable and is not republished.
+
+Core `0.1.2` preserves the self-signed certificate common name
+`ae.network.nicardmanagementsdk` used before Core extraction. Existing 2.4.x
+backend validation may depend on that certificate subject, so it is retained
+as a protocol-compatibility requirement rather than changing it in the UI
+library or moving this patch to a later Core line.
+
+### Publish a Maven Central release
+
+Credentials and signing secrets are read only from user/CI configuration. A
+dry run signs and publishes the complete artifact set to Maven Local:
+
+```bash
+bash scripts/publish-maven-central.sh
+```
+
+After the reviewed release branch is merged and tagged, upload a
+`USER_MANAGED` deployment:
+
+```bash
+bash scripts/publish-maven-central.sh --yes
+```
+
+The helper never auto-publishes the immutable Maven coordinate. Confirm or
+drop the validated deployment in Central Portal before creating the GitHub
+Release.
 
 ### Sample usage:
 Check Sample application for details
