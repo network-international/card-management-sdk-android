@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="2.6.0"
+VERSION="2.6.1"
 GRADLEW="${ROOT}/gradlew"
 
 YES=0
