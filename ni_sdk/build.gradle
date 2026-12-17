@@ -45,7 +45,7 @@ android {
 
 dependencies {
     // Public Core (Maven Central). Local Core via settings.gradle includeBuild when checkout present.
-    api "ae.network:ni-card-management-sdk-core:0.2.0"
+    api "ae.network:ni-card-management-sdk-core:0.2.1"
 
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0"
     implementation "androidx.core:core-ktx:1.17.0"
@@ -59,10 +59,10 @@ dependencies {
 
 
 group = 'ae.network'
-version = '2.6.0'
+version = '2.6.1'
 
 mavenPublishing {
-    coordinates('ae.network', 'ni-card-management-sdk-ui', '2.6.0')
+    coordinates('ae.network', 'ni-card-management-sdk-ui', '2.6.1')
     publishToMavenCentral()
     signAllPublications()
 
