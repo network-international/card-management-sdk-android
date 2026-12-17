@@ -2,12 +2,10 @@ plugins {
     id 'com.android.library'
     id 'org.jetbrains.kotlin.android'
     id 'kotlin-kapt'
-    id 'maven-publish'
 }
 
-/* Uncomment for local publishing */
-
-/*apply from: 'publishLocal.gradle'*/
+apply plugin: 'com.vanniktech.maven.publish'
+apply plugin: 'signing'
 
 android {
     compileSdk 36
@@ -37,14 +35,6 @@ android {
     kotlinOptions {
         jvmTarget = '17'
     }
-    // Comment the publishing block for local maven publishing
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-            withJavadocJar()
-        }
-    }
-
     namespace 'ae.network.nicardmanagementsdk'
     buildFeatures {
         buildConfig true
@@ -55,7 +45,7 @@ android {
 
 dependencies {
     // Public Core (Maven Central). Local Core via settings.gradle includeBuild when checkout present.
-    api "ae.network:ni-card-management-sdk-core:0.1.1"
+    api "ae.network:ni-card-management-sdk-core:0.1.2"
 
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0"
     implementation "androidx.core:core-ktx:1.17.0"
@@ -68,16 +58,42 @@ dependencies {
 }
 
 
-publishing {
-    publications {
-        // Creates a Maven publication called "release".
-        release(MavenPublication) {
-            groupId = 'com.github.network-international'
-            artifactId = 'card-management-sdk-android'
-            version = '2.4.0'
-            afterEvaluate {
-                from components.release
+group = 'ae.network'
+version = '2.4.1'
+
+mavenPublishing {
+    coordinates('ae.network', 'ni-card-management-sdk-ui', '2.4.1')
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name = 'NI Card Management SDK UI'
+        description = 'Network International Card Management UI SDK for Android.'
+        inceptionYear = '2022'
+        url = 'https://github.com/network-international/card-management-sdk-android'
+        licenses {
+            license {
+                name = 'MIT License'
+                url = 'https://opensource.org/licenses/MIT'
+                distribution = 'repo'
             }
         }
+        developers {
+            developer {
+                id = 'network-international'
+                name = 'Network International'
+                organization = 'Network International'
+                organizationUrl = 'https://www.network.ae'
+            }
+        }
+        scm {
+            url = 'https://github.com/network-international/card-management-sdk-android'
+            connection = 'scm:git:https://github.com/network-international/card-management-sdk-android.git'
+            developerConnection = 'scm:git:ssh://git@github.com/network-international/card-management-sdk-android.git'
+        }
     }
+}
+
+signing {
+    useGpgCmd()
 }

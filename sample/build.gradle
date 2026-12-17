@@ -65,6 +65,6 @@ dependencies {
     // material
     implementation "com.google.android.material:material:1.13.0"
 
-    // NI SDK from Jitpack repository
+    // NI UI SDK project dependency
     implementation project(':ni_sdk')
 }
