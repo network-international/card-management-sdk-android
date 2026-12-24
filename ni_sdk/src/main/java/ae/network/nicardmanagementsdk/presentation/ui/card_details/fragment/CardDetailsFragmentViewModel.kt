@@ -7,9 +7,9 @@ import ae.network.nicardmanagementsdk.api.models.input.NIInput
 import ae.network.nicardmanagementsdk.api.models.output.asClearPanNonSpaced
 import ae.network.nicardmanagementsdk.api.models.output.asClearViewModel
 import ae.network.nicardmanagementsdk.api.models.output.asMaskedViewModel
+import ae.network.nicardmanagementsdk.helpers.SensitiveClipboard
 import ae.network.nicardmanagementsdk.presentation.components.SingleLiveEvent
 import ae.network.nicardmanagementsdk.presentation.models.CardDetailsModel
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.os.Build
 import androidx.annotation.StringRes
@@ -112,8 +112,7 @@ class CardDetailsFragmentViewModel(
         }
         val fallbackTemplate = values.map { "%s" }.joinToString(separator = "\n")
         val result = String.format(template ?: fallbackTemplate, *values.toTypedArray())
-        val clip: ClipData = ClipData.newPlainText("", result)
-        clipboardManager.setPrimaryClip(clip)
+        SensitiveClipboard.copy(clipboardManager, result)
 
         // Only show a toast for Android 12 and lower.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S) {

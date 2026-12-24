@@ -105,10 +105,16 @@ class CardDetailsBenchmark {
         val context = InstrumentationRegistry.getInstrumentation().context
         val filter = IntentFilter(PERFORMANCE_RESULT_ACTION)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            context.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
+            context.registerReceiver(
+                receiver,
+                filter,
+                PERFORMANCE_RESULT_PERMISSION,
+                null,
+                Context.RECEIVER_EXPORTED,
+            )
         } else {
-            @Suppress("DEPRECATION")
-            context.registerReceiver(receiver, filter)
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            context.registerReceiver(receiver, filter, PERFORMANCE_RESULT_PERMISSION, null)
         }
         return context
     }
@@ -130,6 +136,9 @@ class CardDetailsBenchmark {
         private const val PERFORMANCE_RESULT_ACTION =
             "ae.network.nicardmanagementsdk.PERFORMANCE_RESULT"
         private const val PERFORMANCE_RESULT_EXTRA = "status"
+        // Signature permission declared by the target's benchmark build.
+        private const val PERFORMANCE_RESULT_PERMISSION =
+            "com.example.nicardmanagementapp.permission.PERFORMANCE_RESULT"
         private const val CARD_DETAILS_TRACE_SECTION = "view-card-details"
         private const val REQUEST_LIFECYCLE_TRACE_SECTION = "card-details.request.lifecycle"
         private const val TRACE_TOKEN = 1

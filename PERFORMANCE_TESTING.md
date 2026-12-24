@@ -82,7 +82,11 @@ The benchmark build currently uses the benchmark-only deep link
 `nicardbenchmark://card-details`. It opens the sample-owned fragment host, which
 uses the public `CardDetailsFragment` API, and reports completion through an
 explicit non-sensitive broadcast. This avoids Motorola/OEM cross-process
-accessibility limitations. Deep-link registration is present only in
+accessibility limitations. The benchmark only accepts results from senders
+holding the signature-level
+`com.example.nicardmanagementapp.permission.PERFORMANCE_RESULT` permission,
+which the sample's benchmark build declares, so other apps on the device cannot
+report a result. Deep-link and permission declarations are present only in
 `src/benchmark`.
 
 ## Prerequisites

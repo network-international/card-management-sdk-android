@@ -15,6 +15,7 @@ import ae.network.nicardmanagementsdk.presentation.ui.card_details.fragment.Card
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
@@ -38,6 +39,7 @@ class CardDetailsActivity : AppCompatActivity(), CardDetailsFragmentListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
 
         // Moved from BaseActivity
         setResult(Activity.RESULT_CANCELED)

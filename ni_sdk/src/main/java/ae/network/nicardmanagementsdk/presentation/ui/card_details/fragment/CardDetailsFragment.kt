@@ -437,7 +437,7 @@ class CardDetailsFragment : Fragment() {
 
     private fun copyToClipboard(targets: List<CardMaskableElement>, template: String?) {
         val clipboardManager =
-            requireContext().getSystemService(AppCompatActivity.CLIPBOARD_SERVICE) as ClipboardManager
+            requireContext().applicationContext.getSystemService(AppCompatActivity.CLIPBOARD_SERVICE) as ClipboardManager
         viewModel.copyToClipboard(targets, template, clipboardManager, copyToClipboardMessage)
     }
 }

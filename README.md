@@ -343,6 +343,7 @@ copyButton = CardElementCopyButton( // use null to hide button
     contentDescription = R.string.copy_to_clipboard_image_content_description
 )
 ```
+Copied card data is marked as sensitive, so Android 13+ and supporting keyboards do not show it in clipboard previews or suggestions. The SDK clears the clipboard 60 seconds after copying. If the user has copied something else by then, it is kept while your app is in the foreground; on Android 10+ the SDK cannot check this from the background, so the clipboard is cleared either way. If the app process ends within the 60 seconds, the clipboard is not cleared. This applies to both `CardElementsConfig` copy buttons and `CardElementsPresenter.copyToClipboard`. Avoid adding `CardMaskableElement.CVV` to copy targets.
 ##### provide icons that will be used for desired buttons, use desired sizes and colors
 ```kotlin
 imageDefault = R.drawable.ic_reveal_details
@@ -396,6 +397,22 @@ The UI of the activity should offer a container described here by R.id.card_cont
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
+### Screen capture protection
+The card details and view PIN screens opened through `NICardManagementForms`, and the set, verify and change PIN dialogs, set `WindowManager.LayoutParams.FLAG_SECURE`. This blocks screenshots and screen recording and blanks the recent apps thumbnail while they are shown.
+
+When you embed `CardDetailsFragment`, `ViewPinFragment` or `CardElementsPresenter` views in your own activity or dialog, the window belongs to your app, so set the flag yourself while card data or a PIN can be shown:
+```kotlin
+// Activity
+window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+
+// DialogFragment / BottomSheetDialogFragment
+override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
+    super.onCreateDialog(savedInstanceState).apply {
+        window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+```
+See `CardUsageDemoActivity` and `CardBottomSheetDialogFragment` in the sample app.
+
 ### Compose your custom layour for Card details with `CardElementsPresenter` usage
 Refer to `CardBottomSheetDialogFragment.kt` with example of how to create and use `presenter`
 - Note: Presenter do not hold any buttons, you should implemented any required buttons in your layout and conntect actions to presenter's methods
@@ -442,6 +459,7 @@ binding.btnCopy.setOnClickListener {
     presenter.copyToClipboard(copyTargets, copyTemplate, clipboardManager, R.string.copied_to_clipboard_en)
 }
 ```
+- the copied value is marked as sensitive and scheduled to be cleared after 60 seconds, as described for `CardElementsConfig` copy buttons above
 - initiate card details request
 ```kotlin
 presenter.fetch()

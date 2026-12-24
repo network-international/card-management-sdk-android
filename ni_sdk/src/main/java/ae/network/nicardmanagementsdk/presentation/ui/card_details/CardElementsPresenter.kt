@@ -9,12 +9,12 @@ import ae.network.nicardmanagementsdk.api.models.input.NIInput
 import ae.network.nicardmanagementsdk.api.models.output.asClearPanNonSpaced
 import ae.network.nicardmanagementsdk.api.models.output.asClearViewModel
 import ae.network.nicardmanagementsdk.api.models.output.asMaskedViewModel
+import ae.network.nicardmanagementsdk.helpers.SensitiveClipboard
 import ae.network.nicardmanagementsdk.presentation.components.SingleLiveEvent
 import ae.network.nicardmanagementsdk.presentation.extension_methods.setUIElementText
 import ae.network.nicardmanagementsdk.presentation.models.CardDetailsModel
 import ae.network.nicardmanagementsdk.presentation.ui.card_details.fragment.CardMaskableElement
 import ae.network.nicardmanagementsdk.presentation.ui.card_details.fragment.CardMaskableElementEntries
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
@@ -188,8 +188,9 @@ class CardElementsPresenter(
         }
         val fallbackTemplate = values.map { "%s" }.joinToString(separator = "\n")
         val result = String.format(template ?: fallbackTemplate, *values.toTypedArray())
-        val clip: ClipData = ClipData.newPlainText("", result)
-        clipboardManager.setPrimaryClip(clip)
+        val appClipboardManager =
+            context.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        SensitiveClipboard.copy(clipboardManager, result, appClipboardManager ?: clipboardManager)
 
         // Only show a toast for Android 12 and lower.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S) {

@@ -17,6 +17,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContentProviderCompat.requireContext
@@ -37,6 +38,7 @@ class ViewPinActivity : AppCompatActivity(), ViewPinFragment.OnFragmentInteracti
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
 
         setResult(Activity.RESULT_CANCELED)
         intent.getSerializableExtraCompat<NIInput>(Extra.EXTRA_NI_INPUT)?.let {
