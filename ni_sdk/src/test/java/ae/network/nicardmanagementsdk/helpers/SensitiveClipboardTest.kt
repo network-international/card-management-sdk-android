@@ -6,25 +6,25 @@ import org.junit.Test
 
 class SensitiveClipboardTest {
 
-    private val copiedText = "Card number: test-card-number"
+    private val copiedTag = "copied-tag"
 
     @Test
-    fun clearsWhenClipStillHoldsCopiedText() {
-        assertTrue(SensitiveClipboard.shouldClear(true, copiedText, copiedText))
+    fun clearsWhenClipStillHasCopiedTag() {
+        assertTrue(SensitiveClipboard.shouldClear(true, copiedTag, copiedTag))
     }
 
     @Test
-    fun clearsWhenClipCannotBeRead() {
-        assertTrue(SensitiveClipboard.shouldClear(false, null, copiedText))
+    fun clearsWhenDescriptionCannotBeRead() {
+        assertTrue(SensitiveClipboard.shouldClear(false, null, copiedTag))
     }
 
     @Test
-    fun keepsClipReplacedByOtherText() {
-        assertFalse(SensitiveClipboard.shouldClear(true, "something else", copiedText))
+    fun keepsClipWithAnotherTag() {
+        assertFalse(SensitiveClipboard.shouldClear(true, "other-tag", copiedTag))
     }
 
     @Test
-    fun keepsClipReplacedByNonTextContent() {
-        assertFalse(SensitiveClipboard.shouldClear(true, null, copiedText))
+    fun keepsClipWithoutTag() {
+        assertFalse(SensitiveClipboard.shouldClear(true, null, copiedTag))
     }
 }
