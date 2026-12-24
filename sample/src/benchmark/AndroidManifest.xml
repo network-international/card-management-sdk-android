@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Required by the benchmark's result receiver; only granted to apps signed with this app's key. -->
+    <permission
+        android:name="com.example.nicardmanagementapp.permission.PERFORMANCE_RESULT"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.example.nicardmanagementapp.permission.PERFORMANCE_RESULT" />
+
     <application>
         <profileable android:shell="true" />
         <activity
