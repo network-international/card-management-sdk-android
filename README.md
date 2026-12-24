@@ -343,6 +343,7 @@ copyButton = CardElementCopyButton( // use null to hide button
     contentDescription = R.string.copy_to_clipboard_image_content_description
 )
 ```
+Copied card data is marked as sensitive, so Android 13+ and supporting keyboards do not show it in clipboard previews or suggestions. The SDK clears the clipboard 60 seconds after copying unless its content was replaced in the meantime. This applies to both `CardElementsConfig` copy buttons and `CardElementsPresenter.copyToClipboard`. Avoid adding `CardMaskableElement.CVV` to copy targets.
 ##### provide icons that will be used for desired buttons, use desired sizes and colors
 ```kotlin
 imageDefault = R.drawable.ic_reveal_details
@@ -442,6 +443,7 @@ binding.btnCopy.setOnClickListener {
     presenter.copyToClipboard(copyTargets, copyTemplate, clipboardManager, R.string.copied_to_clipboard_en)
 }
 ```
+- the copied value is marked as sensitive and cleared after 60 seconds, as described for `CardElementsConfig` copy buttons above
 - initiate card details request
 ```kotlin
 presenter.fetch()
