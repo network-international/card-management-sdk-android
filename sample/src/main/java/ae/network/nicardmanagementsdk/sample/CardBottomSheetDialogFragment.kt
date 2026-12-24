@@ -1,10 +1,12 @@
 package ae.network.nicardmanagementsdk.sample
 
+import android.app.Dialog
 import android.os.Bundle
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import ae.network.nicardmanagementsdk.R
 import ae.network.nicardmanagementsdk.api.implementation.NICardManagement
 import ae.network.nicardmanagementsdk.api.interfaces.SuccessErrorResponse
@@ -48,6 +50,12 @@ class CardBottomSheetDialogFragment : BottomSheetDialogFragment(), CardDetailsFr
             niInput = it
         } ?: throw RuntimeException("${this::class.java.simpleName} arguments serializable ${Extra.EXTRA_NI_INPUT} is missing")
     }
+
+    // The presenter's card views are shown in this app-owned dialog window.
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
+        super.onCreateDialog(savedInstanceState).apply {
+            window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

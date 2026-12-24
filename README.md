@@ -397,6 +397,22 @@ The UI of the activity should offer a container described here by R.id.card_cont
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
+### Screen capture protection
+The card details and view PIN screens opened through `NICardManagementForms`, and the set, verify and change PIN dialogs, set `WindowManager.LayoutParams.FLAG_SECURE`. This blocks screenshots and screen recording and blanks the recent apps thumbnail while they are shown.
+
+When you embed `CardDetailsFragment`, `ViewPinFragment` or `CardElementsPresenter` views in your own activity or dialog, the window belongs to your app, so set the flag yourself while card data or a PIN can be shown:
+```kotlin
+// Activity
+window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+
+// DialogFragment / BottomSheetDialogFragment
+override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
+    super.onCreateDialog(savedInstanceState).apply {
+        window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+```
+See `CardUsageDemoActivity` and `CardBottomSheetDialogFragment` in the sample app.
+
 ### Compose your custom layour for Card details with `CardElementsPresenter` usage
 Refer to `CardBottomSheetDialogFragment.kt` with example of how to create and use `presenter`
 - Note: Presenter do not hold any buttons, you should implemented any required buttons in your layout and conntect actions to presenter's methods

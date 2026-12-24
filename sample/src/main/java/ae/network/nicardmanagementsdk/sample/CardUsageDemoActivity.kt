@@ -22,6 +22,7 @@ import android.os.Bundle
 import android.os.Build
 import android.os.Trace
 import android.util.Log
+import android.view.WindowManager
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import ae.network.nicardmanagementsdk.sample.MainActivity.Companion.TAG
@@ -34,6 +35,8 @@ class CardUsageDemoActivity : AppCompatActivity(), CardDetailsFragmentListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The embedded CardDetailsFragment shows card data in this app's window.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         setContentView(R.layout.activity_card_usage_demo)
         getDataFromBundle()
         initializeUI()
